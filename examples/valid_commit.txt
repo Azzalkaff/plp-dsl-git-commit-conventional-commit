@@ -1,0 +1,6 @@
+feat(auth): add token validation
+
+Validate access tokens before allowing users
+to access protected resources.
+
+Closes #123

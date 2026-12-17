@@ -1,0 +1,51 @@
+// Grammar 1: DSL aturan (file .cdsl) -- Lark, parser LALR + Indenter
+start: _NEWLINE? profile_stmt? rule_block*
+
+profile_stmt: "PROFILE" STRING _NEWLINE
+
+?rule_block: list_rule
+           | limit_rule
+           | case_rule
+           | forbid_rule
+           | pattern_rule
+           | flag_rule
+
+// Aturan dikelompokkan menurut parameter yang dimilikinya.
+// Nama aturan ditulis tetap: salah nama atau salah parameter = syntax error.
+list_rule:    "RULE" LIST_RULE    _NEWLINE _INDENT level_stmt allowed_stmt  enabled_stmt? _DEDENT
+limit_rule:   "RULE" LIMIT_RULE   _NEWLINE _INDENT level_stmt limit_stmt    enabled_stmt? _DEDENT
+case_rule:    "RULE" CASE_RULE    _NEWLINE _INDENT level_stmt case_stmt     enabled_stmt? _DEDENT
+forbid_rule:  "RULE" FORBID_RULE  _NEWLINE _INDENT level_stmt forbid_stmt   enabled_stmt? _DEDENT
+pattern_rule: "RULE" PATTERN_RULE _NEWLINE _INDENT level_stmt pattern_stmt  enabled_stmt? _DEDENT
+flag_rule:    "RULE" FLAG_RULE    _NEWLINE _INDENT level_stmt required_stmt? enabled_stmt? _DEDENT
+
+level_stmt:    "LEVEL" SEVERITY _NEWLINE
+allowed_stmt:  "ALLOWED" string_list _NEWLINE
+limit_stmt:    "LIMIT" INT _NEWLINE
+case_stmt:     "CASE" STRING _NEWLINE
+forbid_stmt:   "FORBIDDEN" STRING _NEWLINE
+pattern_stmt:  "PATTERN" STRING _NEWLINE
+required_stmt: "REQUIRED" BOOL _NEWLINE
+enabled_stmt:  "ENABLED" BOOL _NEWLINE
+
+string_list: "[" STRING ("," STRING)* "]"
+
+// Nama aturan (terminal tetap)
+LIST_RULE:    "TYPE_ENUM"
+LIMIT_RULE:   "HEADER_MAX_LENGTH" | "SUBJECT_MAX_LENGTH"
+CASE_RULE:    "TYPE_CASE" | "SCOPE_CASE" | "SUBJECT_CASE"
+FORBID_RULE:  "SUBJECT_FULL_STOP"
+PATTERN_RULE: "HEADER_FORMAT"
+FLAG_RULE:    "TYPE_EMPTY" | "SUBJECT_EMPTY" | "BODY_LEADING_BLANK" | "FOOTER_LEADING_BLANK" | "FOOTER_TOKEN" | "BREAKING_CHANGE"
+
+SEVERITY: "ERROR" | "WARNING" | "INFO"
+BOOL: "true" | "false"
+
+COMMENT: /\/\/[^\n]*/
+_NEWLINE: ( /\r?\n[\t ]*/ | COMMENT )+
+
+%import common.ESCAPED_STRING -> STRING
+%import common.INT
+%import common.WS_INLINE
+%declare _INDENT _DEDENT
+%ignore WS_INLINE

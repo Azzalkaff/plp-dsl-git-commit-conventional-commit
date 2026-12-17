@@ -1,0 +1,23 @@
+// Grammar 2: pesan commit -- Lark, parser LALR
+// Grammar sengaja longgar pada isi; pelanggaran gaya dan panjang diperiksa oleh Rules.
+start: header (_NL line)*
+
+header: TYPE scope? BANG? (COLON_SPACE SUBJECT? | COLON)
+
+scope: "(" SCOPE ")"
+
+?line: FOOTER_LINE  -> footer_line
+     | TEXT_LINE    -> text_line
+     |              -> blank_line
+
+TYPE: /[A-Za-z]+/
+SCOPE: /[^()\n]+/
+BANG: "!"
+COLON_SPACE: ": "
+COLON: ":"
+SUBJECT: /[^\n]+/
+
+FOOTER_LINE.2: /(BREAKING CHANGE|[A-Za-z][A-Za-z-]*)(: | #)[^\n]*/
+TEXT_LINE.1: /[^\n]+/
+
+_NL: /\r?\n/

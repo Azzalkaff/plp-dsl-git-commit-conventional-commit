@@ -1,0 +1,18 @@
+PROFILE "conventional"
+
+// Kebijakan tim: huruf besar pada type dianggap pelanggaran serius.
+// (Spesifikasi menganggap type tidak case-sensitive, jadi profil hanya memberi WARNING.)
+RULE TYPE_CASE
+    LEVEL ERROR
+    CASE "lower"
+
+// Type dibatasi pada daftar yang dipakai tim
+RULE TYPE_ENUM
+    LEVEL ERROR
+    ALLOWED ["feat", "fix", "docs", "style",
+             "refactor", "test", "chore"]
+
+// Subject terlalu panjang jadi ERROR (di profil hanya WARNING)
+RULE SUBJECT_MAX_LENGTH
+    LEVEL ERROR
+    LIMIT 50
