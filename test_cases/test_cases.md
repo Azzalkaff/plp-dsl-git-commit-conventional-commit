@@ -62,7 +62,7 @@ Lolos grammar, tetapi ditolak oleh semantic analysis.
 
 | ID | Skenario | Input (file aturan) | Hasil yang diharapkan | Hasil aktual | Status |
 |----|----------|---------------------|-----------------------|--------------|--------|
-| M1 | Profil tidak dikenal | <code>PROFILE &quot;gitflow&quot;</code> | DslSemanticError | DslSemanticError: Profil "gitflow" tidak dikenal (tersedia: angular, conventional) | LULUS |
+| M1 | Profil tidak dikenal | <code>PROFILE &quot;gitflow&quot;</code> | DslSemanticError | DslSemanticError: Profil "gitflow" tidak dikenal (tersedia: conventional) | LULUS |
 | M2 | Aturan dideklarasikan dua kali | <code>RULE TYPE_ENUM</code><br><code>    LEVEL ERROR</code><br><code>    ALLOWED [&quot;feat&quot;]</code><br><i>(baris kosong)</i><br><code>RULE TYPE_ENUM</code><br><code>    LEVEL ERROR</code><br><code>    ALLOWED [&quot;fix&quot;]</code> | DslSemanticError | DslSemanticError: Aturan TYPE_ENUM dideklarasikan dua kali (pertama di baris 1) | LULUS |
 | M3 | LIMIT bernilai 0 | <code>RULE HEADER_MAX_LENGTH</code><br><code>    LEVEL ERROR</code><br><code>    LIMIT 0</code> | DslSemanticError | DslSemanticError: HEADER_MAX_LENGTH: LIMIT harus lebih dari 0 | LULUS |
 | M4 | Nilai CASE tidak valid untuk aturan | <code>RULE TYPE_CASE</code><br><code>    LEVEL ERROR</code><br><code>    CASE &quot;sentence&quot;</code> | DslSemanticError | DslSemanticError: TYPE_CASE: CASE "sentence" tidak valid (pilihan: "lower", "upper") | LULUS |

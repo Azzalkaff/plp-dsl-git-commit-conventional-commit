@@ -36,9 +36,7 @@ class CommitTests(unittest.TestCase):
         v, _ = validate_text("feat: add login.", dsl)
         self.assertEqual([(x.rule, x.level) for x in v], [("SUBJECT_FULL_STOP", "ERROR")])
 
-    def test_profil_angular_menolak_chore(self):
-        self.assertEqual(rules_hit("chore: update deps", 'PROFILE "angular"\n'), ["TYPE_ENUM"])
-        self.assertEqual(rules_hit("chore: update deps"), [])
+    
 
     def test_override_pengguna_menimpa_profil(self):
         dsl = BASE + 'RULE TYPE_CASE\n    LEVEL ERROR\n    CASE "lower"\n'
